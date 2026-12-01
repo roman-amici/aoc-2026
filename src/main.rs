@@ -1,0 +1,36 @@
+use std::{path::PathBuf, process::exit};
+use clap::Parser;
+
+mod day_1;
+
+#[derive(Parser,Debug)]
+#[command(version,about)]
+struct Args {
+    day : u8,
+    part : u8,
+
+    #[arg(required = false)]
+    input_file : Option<PathBuf>
+}
+
+fn main() {
+    let args = Args::parse();
+
+
+    let input_file = if let Some(input_file) = args.input_file {
+        input_file
+    } else {
+        PathBuf::from(format!("test-files/Day{}.txt",args.day))
+    };
+
+    println!("Running on input file: {:?}", input_file.to_str());
+    println!("Trying Day{} Part {}", args.day, args.part);
+
+    match args.day {
+        1 => day_1::run(input_file, args.part),
+        _ => {
+        println!("Day {} not implemented", args.day );
+        exit(1);
+        }
+    };
+}
