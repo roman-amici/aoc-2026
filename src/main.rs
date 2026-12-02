@@ -2,6 +2,7 @@ use std::{path::PathBuf, process::exit};
 use clap::Parser;
 
 mod day_1;
+mod day_2;
 
 #[derive(Parser,Debug)]
 #[command(version,about)]
@@ -28,6 +29,7 @@ fn main() {
 
     match args.day {
         1 => day_1::run(input_file, args.part),
+        2 => day_2::run(input_file, args.part),
         _ => {
         println!("Day {} not implemented", args.day );
         exit(1);
