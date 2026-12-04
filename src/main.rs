@@ -3,6 +3,8 @@ use clap::Parser;
 
 mod day_1;
 mod day_2;
+mod day_3;
+mod day_4;
 
 #[derive(Parser,Debug)]
 #[command(version,about)]
@@ -30,6 +32,8 @@ fn main() {
     match args.day {
         1 => day_1::run(input_file, args.part),
         2 => day_2::run(input_file, args.part),
+        3 => day_3::run(input_file, args.part),
+        4 => day_4::run(input_file, args.part),
         _ => {
         println!("Day {} not implemented", args.day );
         exit(1);
