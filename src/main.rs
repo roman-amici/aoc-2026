@@ -6,6 +6,7 @@ mod day_2;
 mod day_3;
 mod day_4;
 mod day_5;
+mod day_6;
 
 #[derive(Parser, Debug)]
 #[command(version, about)]
@@ -35,6 +36,7 @@ fn main() {
         3 => day_3::run(input_file, args.part),
         4 => day_4::run(input_file, args.part),
         5 => day_5::run(input_file, args.part),
+        6 => day_6::run(input_file, args.part),
         _ => {
             println!("Day {} not implemented", args.day);
             exit(1);
